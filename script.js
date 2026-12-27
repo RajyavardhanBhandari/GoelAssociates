@@ -68,8 +68,8 @@
         "\nMatter: " + data.get("matter") + "\n\nOverview:\n" + data.get("message") +
         "\n\nPlease note: this is an initial enquiry and not confidential communication."
       );
-      if (note) note.textContent = "Your email app will open with this enquiry prepared. This website does not store or transmit the information.";
-      window.location.href = "mailto:contact@goelassociates.example?subject=" + subject + "&body=" + body;
+      if (note) note.textContent = "The enquiry form is ready, but the firm’s verified recipient email has not been configured. Please contact the firm directly until this is set up.";
+      if (!"contact@goelassociates.example".endsWith(".example")) window.location.href = "mailto:contact@goelassociates.example?subject=" + subject + "&body=" + body;
     });
   }
 })();

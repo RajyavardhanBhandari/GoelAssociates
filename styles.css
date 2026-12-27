@@ -4,3 +4,18 @@
 .team-photo-placeholder span{border:1px solid #b8a47b;padding:20px 26px}
 a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
 @media(max-width:700px){.primary-nav{max-height:calc(100vh - 72px);overflow-y:auto}}
+
+/* Professional entry disclaimer: overlay is a visitor-facing acknowledgement, not a crawler gate. */
+.legal-entry[hidden]{display:none}
+.legal-entry{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;padding:22px;background:rgba(10,18,15,.78);backdrop-filter:blur(7px);overflow-y:auto}
+.legal-entry-panel{width:min(100%,680px);max-height:calc(100dvh - 44px);overflow:auto;background:var(--cream,#f5f1e8);color:var(--forest,#14251f);padding:clamp(24px,5vw,54px);border:1px solid rgba(181,151,92,.55);box-shadow:0 24px 90px rgba(0,0,0,.28)}
+.legal-entry-panel h2{font-family:var(--serif,"Playfair Display",serif);font-size:clamp(34px,5vw,54px);font-weight:400;line-height:1.08;margin:14px 0 22px}
+.legal-entry-panel h2 em{color:var(--gold,#a78b55);font-weight:400}
+.legal-entry-panel p{font-size:14px;line-height:1.75;margin:0 0 13px}
+.legal-entry-links{margin-top:16px!important}
+.legal-entry-panel a:not(.button){color:inherit;text-decoration:underline;text-underline-offset:3px}
+.legal-entry-actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:24px}
+.legal-entry-actions .button{cursor:pointer;border:0;font:inherit}
+.legal-entry-footnote{font-size:11px!important;opacity:.7;margin-top:22px!important}
+body.legal-entry-open{overflow:hidden}
+@media(max-width:560px){.legal-entry{padding:12px}.legal-entry-panel{max-height:calc(100dvh - 24px);padding:24px 20px}.legal-entry-actions{align-items:flex-start;flex-direction:column}}

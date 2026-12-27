@@ -15,6 +15,4 @@ jobs:
       - name: Check whitespace
         run: git diff --check
       - name: Validate HTML
-        uses: https://github.com/marketplace/actions/html5-validator@v1
-        with:
-          root: .
+        run: npx --yes html-validate index.html team.html careers.html

@@ -164,3 +164,29 @@
  }
  document.querySelectorAll('.about,.practice,.people,.contact').forEach(section=>section.classList.add('ga-orbital-section'));
 })();
+
+/* Engraved legal symbols: per-practice icons and floating courtroom artefacts */
+(() => {
+ const iconPaths={
+  scales:'<path d="M12 3v18M7 6h10M4 6l-2 5h6L6 6M18 6l-2 5h6l-2-5M7 21h10M9 18h6"/><path d="M2 11c0 2 1.3 3 3 3s3-1 3-3M16 11c0 2 1.3 3 3 3s3-1 3-3"/>',
+  gavel:'<path d="m4 8 5-5 6 6-5 5zM13 12l7 7M3 21h13M14 3l7 7"/>',
+  book:'<path d="M3 5.5A3.5 3.5 0 0 1 6.5 2H21v18H6.5A3.5 3.5 0 0 0 3 23zM3 5.5V23M7 6h10M7 10h8"/>',
+  courthouse:'<path d="M2 9 12 3l10 6M4 10h16M5 10v9M9 10v9M15 10v9M19 10v9M3 20h18M2 23h20"/>',
+  document:'<path d="M6 2h9l5 5v15H6zM15 2v5h5M9 12h8M9 16h8M9 8h2"/>',
+  shield:'<path d="M12 2 20 5v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V5zM8 12l3 3 5-6"/>',
+  handshake:'<path d="m3 12 4-4 4 2 3-2 7 4-5 6-4-2-3 2zM7 8l3-3 4 1 3-2 4 4M8 14l4 4M11 12l4 4M14 10l4 3"/>',
+  scales2:'<path d="M12 2v20M5 5h14M5 5 2 12h6zM19 5l-3 7h6zM8 22h8"/>'
+ };
+ const practiceIcons=['scales','courthouse','shield','gavel','document','book','handshake','scales2'];
+ document.querySelectorAll('.practice-item').forEach((item,i)=>{
+  if(item.querySelector('.practice-icon'))return;
+  const span=document.createElement('span');span.className='practice-icon';span.setAttribute('aria-hidden','true');
+  span.innerHTML='<svg viewBox="0 0 24 24">'+iconPaths[practiceIcons[i%practiceIcons.length]]+'</svg>';
+  const index=item.querySelector('.practice-index');if(index)index.insertAdjacentElement('beforebegin',span);
+ });
+ const visual=document.querySelector('.hero-visual');
+ if(visual&&!visual.querySelector('.ga-legal-object')){
+  const addObject=(name,cls)=>{const el=document.createElement('div');el.className='ga-legal-object '+cls;el.setAttribute('aria-hidden','true');el.innerHTML='<svg viewBox="0 0 24 24">'+iconPaths[name]+'</svg>';visual.appendChild(el);};
+  addObject('scales','ga-legal-object--scales');addObject('gavel','ga-legal-object--gavel');addObject('book','ga-legal-object--book');
+ }
+})();

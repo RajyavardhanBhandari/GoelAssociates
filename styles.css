@@ -94,3 +94,17 @@ body.legal-entry-open{overflow:hidden}
 @keyframes ga-diamond{0%,100%{transform:rotate(45deg) translateY(0)}50%{transform:rotate(225deg) translateY(-22px)}}
 @media(max-width:700px){.ga-kinetic-track{font-size:18px}.ga-orbital-section:before{width:75vw;height:75vw;right:-35vw}.ga-orbital-section:after{width:20vw;height:20vw}}
 @media(prefers-reduced-motion:reduce){.ga-kinetic-track,.ga-orbital-section:before,.ga-orbital-section:after{animation:none}}
+
+/* Legal iconography: engraved brass line-art, tactile and understated */
+.practice-item{grid-template-columns:42px 55px minmax(240px,1.1fr) 1fr 40px}
+.practice-icon{width:34px;height:34px;display:grid;place-items:center;color:var(--gold);border:1px solid rgba(194,163,106,.32);border-radius:50%;transition:transform .55s var(--ease-out),background .4s,color .4s,border-color .4s;position:relative;z-index:1}
+.practice-icon svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round}
+.practice-item:hover .practice-icon{transform:rotateY(180deg) scale(1.12);background:var(--forest);color:#d7bc83;border-color:var(--forest)}
+.ga-legal-object{position:absolute;pointer-events:none;z-index:3;color:rgba(215,188,131,.82);filter:drop-shadow(0 8px 20px rgba(0,0,0,.18));animation:ga-object-float 7s ease-in-out infinite}
+.ga-legal-object svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round}
+.ga-legal-object--scales{width:92px;height:92px;right:7%;top:19%;transform:translateZ(100px);animation-delay:-1.8s}
+.ga-legal-object--gavel{width:64px;height:64px;left:8%;bottom:19%;animation-delay:-3.4s}
+.ga-legal-object--book{width:58px;height:58px;right:13%;bottom:26%;animation-delay:-.8s}
+@keyframes ga-object-float{0%,100%{translate:0 0;rotate:-4deg}50%{translate:0 -14px;rotate:4deg}}
+@media(max-width:700px){.practice-item{grid-template-columns:30px 36px 1fr 22px}.practice-icon{width:28px;height:28px}.practice-icon svg{width:16px;height:16px}.ga-legal-object--scales{width:60px;height:60px;right:4%;top:14%}.ga-legal-object--gavel{width:42px;height:42px;left:5%;bottom:15%}.ga-legal-object--book{width:40px;height:40px;right:7%;bottom:22%}}
+@media(prefers-reduced-motion:reduce){.ga-legal-object{animation:none}.practice-icon{transition:none}}

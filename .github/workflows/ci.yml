@@ -15,4 +15,4 @@ jobs:
       - name: Check whitespace
         run: git diff --check
       - name: Validate HTML
-        run: npx --yes html-validate index.html team.html careers.html disclaimer.html privacy.html
+        run: npx --yes html-validate index.html team.html careers.html disclaimer.html privacy.html terms.html cookies.html data-rights.html accessibility.html

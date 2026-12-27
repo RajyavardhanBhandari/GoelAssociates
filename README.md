@@ -3,8 +3,8 @@
 Premium, restrained legal-firm website concept for Goel Associates, based in Dehradun, Uttarakhand, serving clients pan-India. Built as a lightweight static frontend.
 
 ## Experience
-- Single-page homepage: firm overview, practice areas, team preview, dual horizontal review/endorsement marquees, contact enquiry and careers callout.
-- Dedicated Our Team and Careers pages, with legal disclaimer and privacy-notice pages.
+- Single-page homepage: firm overview, practice areas, team preview, neutral firm-particulars section (client testimonials/endorsements removed), contact enquiry and careers callout.
+- Dedicated Our Team and Careers pages, with entry disclaimer, Terms of Use, Privacy Notice, Cookie/Storage Notice, Data Rights & Grievance and Accessibility pages.
 - Forest green, warm ivory and muted brass visual system; editorial serif typography; responsive layouts.
 - Accessible navigation with Escape/outside-click closure, keyboard focus states, reduced-motion support, and graceful progressive enhancement.
 - Dual horizontal marquees move in opposing directions; pause on hover/focus and mark duplicated content as hidden from assistive technology.
@@ -29,6 +29,6 @@ Then open http://localhost:8080.
 2. Replace profile placeholders with firm-approved names, portraits, biographies and credentials.
 3. Replace marquee sample copy with authentic client reviews / endorsements only after approval and appropriate consent. The current quote copy is clearly prototype content.
 4. Confirm every practice area against the firm's actual scope and review website copy for applicable professional conduct / legal advertising requirements.
-5. Configure the verified firm contact and careers mailboxes. The current enquiry form is a front-end prototype; it does not transmit or store entries until a destination is configured.
+5. Configure the verified firm contact and careers mailboxes. The online enquiry form has been removed in this compliance-oriented pass to avoid collecting personal data before the firm's process and contact route are verified.
 6. Review and finalize the disclaimer and privacy notice against the firm's actual legal, hosting, analytics and data-processing practices.
 7. Confirm Pages is enabled in repository Settings → Pages → Build and deployment → GitHub Actions; check the latest workflow results before launch.

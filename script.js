@@ -190,3 +190,21 @@
   addObject('scales','ga-legal-object--scales');addObject('gavel','ga-legal-object--gavel');addObject('book','ga-legal-object--book');
  }
 })();
+
+/* Hero kinetic depth: perspective parallax on layered visual, scroll drift and orbiting glyph */
+(() => {
+ const hero=document.querySelector('.hero');const visual=document.querySelector('.hero-visual');
+ if(!hero||!visual)return;
+ if(!hero.querySelector('.ga-hero-index')){
+  const index=document.createElement('div');index.className='ga-hero-index';index.textContent='01 — COUNSEL / ADVOCACY / RESOLUTION';hero.appendChild(index);
+ }
+ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(!reduced&&window.matchMedia('(pointer:fine)').matches){
+  hero.addEventListener('mousemove',e=>{
+   const r=hero.getBoundingClientRect();const px=(e.clientX-r.left)/r.width-.5;const py=(e.clientY-r.top)/r.height-.5;
+   visual.style.transform='rotateY('+(-px*8)+'deg) rotateX('+(py*7)+'deg) rotateZ(0deg)';
+   const canvas=visual.querySelector('#ga-geometry');if(canvas)canvas.style.transform='translate('+(-px*22)+'px,'+(-py*18)+'px) scale(1.04)';
+  });
+  hero.addEventListener('mouseleave',()=>{visual.style.transform='';const canvas=visual.querySelector('#ga-geometry');if(canvas)canvas.style.transform='';});
+ }
+})();

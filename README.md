@@ -1,6 +1,6 @@
 # Goel Associates — Website Frontend
 
-Premium, restrained legal-firm website concept built as a lightweight static frontend.
+Premium, restrained legal-firm website concept for Goel Associates, based in Dehradun, Uttarakhand, serving clients pan-India. Built as a lightweight static frontend.
 
 ## Experience
 - Homepage sections: firm overview, practice areas, team introduction, testimonials, legal-ecosystem endorsements, contact enquiry and careers callout.
@@ -24,4 +24,4 @@ Then open http://localhost:8080.
 - This prototype intentionally contains no API keys or server secrets.
 
 ## Before production
-Replace placeholder copy, sample portraits, testimonial/recommendation text, contact addresses, canonical domain and practice areas with firm-approved information. Confirm jurisdictional legal advertising rules and disclaimer requirements. Configure a real enquiry backend / CRM and privacy notice; current form only prepares an email on the visitor's device. Add sitemap.xml, robots.txt, analytics with consent, security headers via hosting config, image optimization, and domain-specific schema when factual details are confirmed.
+Replace placeholder copy, sample portraits, testimonial/recommendation text, actual contact details and canonical domain with firm-approved information. Verify all listed practice services against the firm’s actual scope. Confirm jurisdictional legal advertising rules and disclaimer requirements. Configure a real enquiry backend / CRM and privacy notice; current form only prepares an email on the visitor's device. Add sitemap.xml, robots.txt, analytics with consent, security headers via hosting config, image optimization, and domain-specific schema when factual details are confirmed.

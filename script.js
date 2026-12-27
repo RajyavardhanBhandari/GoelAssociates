@@ -16,6 +16,8 @@
         entry.hidden = true;
         document.body.classList.remove("legal-entry-open");
         background.forEach(el => el.removeAttribute("inert"));
+        const returnFocus = document.querySelector(".site-header a.brand");
+        if (returnFocus) returnFocus.focus();
       });
       entry.addEventListener("keydown", event => {
         if (event.key !== "Tab") return;

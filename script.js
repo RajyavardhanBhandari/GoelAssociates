@@ -69,7 +69,8 @@
       }, { threshold: 0.12 })
     : null;
 
-  document.querySelectorAll(".reveal").forEach(el => {
+  document.querySelectorAll(".reveal").forEach((el, index) => {
+    el.style.transitionDelay = Math.min(index * 90, 450) + "ms";
     if (observer) observer.observe(el);
     else el.classList.add("is-visible");
   });

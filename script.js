@@ -1,4 +1,33 @@
 (() => {
+  const entry = document.querySelector("#legal-entry");
+  const acceptEntry = document.querySelector("#legal-entry-accept");
+  const entryKey = "goel-entry-ack-v1";
+  if (entry && acceptEntry) {
+    let acknowledged = false;
+    try { acknowledged = window.sessionStorage.getItem(entryKey) === "acknowledged"; } catch (_) {}
+    if (!acknowledged) {
+      entry.hidden = false;
+      document.body.classList.add("legal-entry-open");
+      const background = Array.from(document.body.children).filter(el => el !== entry && el.tagName !== "SCRIPT");
+      background.forEach(el => el.setAttribute("inert", ""));
+      acceptEntry.focus();
+      acceptEntry.addEventListener("click", () => {
+        try { window.sessionStorage.setItem(entryKey, "acknowledged"); } catch (_) {}
+        entry.hidden = true;
+        document.body.classList.remove("legal-entry-open");
+        background.forEach(el => el.removeAttribute("inert"));
+      });
+      entry.addEventListener("keydown", event => {
+        if (event.key !== "Tab") return;
+        const focusable = Array.from(entry.querySelectorAll('a[href],button:not([disabled])'));
+        if (!focusable.length) return;
+        const first = focusable[0], last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+        else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+      });
+    }
+  }
+
   const menu = document.querySelector(".menu-toggle");
   const nav = document.querySelector("#primary-nav");
 

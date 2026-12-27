@@ -3,11 +3,12 @@
 Premium, restrained legal-firm website concept for Goel Associates, based in Dehradun, Uttarakhand, serving clients pan-India. Built as a lightweight static frontend.
 
 ## Experience
-- Homepage sections: firm overview, practice areas, team introduction, testimonials, legal-ecosystem endorsements, contact enquiry and careers callout.
-- Dedicated Our Team and Careers pages, connected through shared navigation.
-- Responsive layout, keyboard-accessible navigation, reduced-motion support, and graceful progressive enhancement.
-- Dual horizontal testimonial marquees with opposing directions; hover/focus pauses movement.
-- Starter SEO: unique page titles and descriptions, canonical placeholders, Open Graph metadata and LegalService structured data.
+- Single-page homepage: firm overview, practice areas, team preview, dual horizontal review/endorsement marquees, contact enquiry and careers callout.
+- Dedicated Our Team and Careers pages, with legal disclaimer and privacy-notice pages.
+- Forest green, warm ivory and muted brass visual system; editorial serif typography; responsive layouts.
+- Accessible navigation with Escape/outside-click closure, keyboard focus states, reduced-motion support, and graceful progressive enhancement.
+- Dual horizontal marquees move in opposing directions; pause on hover/focus and mark duplicated content as hidden from assistive technology.
+- Starter SEO: unique titles/descriptions and LegalService structured data. Canonical URLs and sitemap entries are intentionally withheld until the production domain is verified.
 
 ## Run locally
 No build tooling is needed for the static prototype. Serve the repository root with any local static server, e.g.:
@@ -18,10 +19,16 @@ python3 -m http.server 8080
 Then open http://localhost:8080.
 
 ## DevOps baseline
-- GitHub Actions CI checks HTML for basic validity and scans for whitespace errors.
-- Static GitHub Pages deploy workflow can be enabled from repository Settings → Pages → Build and deployment → GitHub Actions.
-- Branch protection, pull request reviews, environment restrictions and secret scanning should be enabled in repository settings before production.
+- GitHub Actions CI checks HTML validity and whitespace errors.
+- Static GitHub Pages deployment workflow is included; deployment depends on the repository's Pages settings and successful Actions runs.
+- Branch protection, pull request reviews, environment restrictions and secret scanning should be enabled before production.
 - This prototype intentionally contains no API keys or server secrets.
 
 ## Before production
-Replace placeholder copy, sample portraits, testimonial/recommendation text, actual contact details and canonical domain with firm-approved information. Verify all listed practice services against the firm’s actual scope. Confirm jurisdictional legal advertising rules and disclaimer requirements. Configure a real enquiry backend / CRM and privacy notice; current form only prepares an email on the visitor's device. Add sitemap.xml, robots.txt, analytics with consent, security headers via hosting config, image optimization, and domain-specific schema when factual details are confirmed.
+1. Add the verified production domain, canonical URLs, complete sitemap entries and site-specific structured data.
+2. Replace profile placeholders with firm-approved names, portraits, biographies and credentials.
+3. Replace marquee sample copy with authentic client reviews / endorsements only after approval and appropriate consent. The current quote copy is clearly prototype content.
+4. Confirm every practice area against the firm's actual scope and review website copy for applicable professional conduct / legal advertising requirements.
+5. Configure the verified firm contact and careers mailboxes. The current enquiry form is a front-end prototype; it does not transmit or store entries until a destination is configured.
+6. Review and finalize the disclaimer and privacy notice against the firm's actual legal, hosting, analytics and data-processing practices.
+7. Confirm Pages is enabled in repository Settings → Pages → Build and deployment → GitHub Actions; check the latest workflow results before launch.

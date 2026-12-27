@@ -19,3 +19,36 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 .legal-entry-footnote{font-size:11px!important;opacity:.7;margin-top:22px!important}
 body.legal-entry-open{overflow:hidden}
 @media(max-width:560px){.legal-entry{padding:12px}.legal-entry-panel{max-height:calc(100dvh - 24px);padding:24px 20px}.legal-entry-actions{align-items:flex-start;flex-direction:column}}
+
+/* Motion-led premium partner UI */
+.hero-live-note{display:flex;align-items:center;gap:10px;font-size:9px;letter-spacing:1.8px;color:#9a8558;font-weight:700;margin-bottom:18px}
+.pulse-dot{width:7px;height:7px;background:var(--gold);border-radius:50%;box-shadow:0 0 0 0 rgba(185,154,97,.45);animation:pulse-ring 2.2s ease-out infinite}
+.hero-animated-word{display:inline-block;animation:hero-text-in 1.15s cubic-bezier(.2,.8,.2,1) both}
+.partner-showcase{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;padding-top:55px}
+.partner-feature{position:relative;overflow:hidden;background:#eeebe3;border:1px solid #ded8ca;padding:clamp(28px,4vw,52px);min-height:370px;transition:transform .45s ease,box-shadow .45s ease}
+.partner-feature:before{content:"";position:absolute;width:260px;height:260px;border:1px solid rgba(185,154,97,.23);border-radius:50%;right:-90px;top:-100px;transition:transform .7s ease}
+.partner-feature:after{content:"";position:absolute;width:190px;height:190px;border:1px solid rgba(185,154,97,.16);border-radius:50%;right:-55px;top:-65px}
+.partner-feature:hover{transform:translateY(-7px);box-shadow:0 22px 50px rgba(20,37,31,.09)}
+.partner-feature:hover:before{transform:scale(1.18)}
+.partner-feature-dark{background:var(--forest);color:#e9e4d9;border-color:#30463a}
+.partner-feature-dark h3{color:#f4f0e7}.partner-feature-dark .partner-focus{color:#d4bd8d}.partner-feature-dark .partner-bio{color:#c3c8be}.partner-feature-dark .text-link{border-color:#657367}
+.partner-monogram{font:64px/1 var(--serif);letter-spacing:-4px;color:var(--gold);margin-bottom:38px;position:relative;z-index:1}
+.partner-monogram span{font-size:32px}
+.partner-meta{display:flex;justify-content:space-between;gap:12px;font-size:8px;letter-spacing:1.4px;color:#8c7954}
+.partner-feature h3{font:clamp(27px,3vw,38px)/1.15 var(--serif);margin:17px 0 10px;position:relative;z-index:1}
+.partner-focus{font-size:11px;font-weight:700;color:#9b8558;letter-spacing:.4px}
+.partner-bio{font-size:12px;line-height:1.85;color:#73766e;max-width:430px}
+.people-cta{padding-top:30px}
+.team-card-topline{display:flex;justify-content:space-between;gap:10px;margin-top:20px;font-size:8px;letter-spacing:1.5px;color:#9b8558}
+.team-card h2{margin-top:10px}
+.partner-photo{height:330px!important;background:radial-gradient(circle at 50% 35%,#f4f0e6,#d6d0c1 70%)!important}
+.partner-photo span{font:58px var(--serif);letter-spacing:-3px;border:1px solid #b8a47b;padding:28px 44px}
+.specialty-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:22px}
+.specialty-tags span{border:1px solid #ded8ca;padding:6px 10px;font-size:9px;color:#6f7168;letter-spacing:.3px}
+.team-credentials{display:flex;align-items:center;gap:24px;background:var(--cream);padding:32px;margin:10px 0 60px;border:1px solid var(--line)}
+.credential-seal{display:grid;place-items:center;flex:0 0 56px;height:56px;border:1px solid var(--gold);border-radius:50%;font:24px var(--serif);color:var(--gold)}
+.team-credentials h3{font:25px var(--serif);color:var(--forest);margin:0 0 8px}.team-credentials p{font-size:12px;color:var(--muted);margin:0}
+@keyframes pulse-ring{0%{box-shadow:0 0 0 0 rgba(185,154,97,.45)}70%{box-shadow:0 0 0 9px rgba(185,154,97,0)}100%{box-shadow:0 0 0 0 rgba(185,154,97,0)}}
+@keyframes hero-text-in{from{opacity:0;transform:translateY(18px);clip-path:inset(0 0 100% 0)}to{opacity:1;transform:translateY(0);clip-path:inset(0)}}
+@media(max-width:700px){.partner-showcase{grid-template-columns:1fr;gap:14px}.partner-feature{min-height:unset}.partner-meta{flex-wrap:wrap}.partner-monogram{margin-bottom:26px}.team-credentials{align-items:flex-start;padding:24px;gap:16px}.partner-photo{height:280px!important}}
+@media(prefers-reduced-motion:reduce){.pulse-dot,.hero-animated-word{animation:none!important}}
